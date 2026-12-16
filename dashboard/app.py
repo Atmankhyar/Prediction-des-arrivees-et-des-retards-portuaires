@@ -1,4 +1,3 @@
-"""Tableau de bord : prédictions en direct, indicateurs batch et résultats du modèle (PostgreSQL)."""
 import os
 
 import pandas as pd
