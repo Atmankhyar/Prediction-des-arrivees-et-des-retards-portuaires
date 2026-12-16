@@ -21,3 +21,6 @@ data/prepared/*
 data/reports/*
 !data/raw/.gitkeep
 docs/results/
+
+# Documents internes à l'équipe
+docs/roles.md
