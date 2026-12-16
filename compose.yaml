@@ -1,12 +1,9 @@
-# Cluster complet du pipeline : Kafka, HDFS (1 NameNode + 2 DataNodes), Spark (1 master + 2 workers),
-# PostgreSQL (restitution) et Streamlit (tableau de bord).
-# Les jobs Spark et l'outil d'ingestion sont des services à lancer avec `docker compose run` (profils).
 name: port-eta
 
 x-spark-common: &spark-common
   build:
     context: ./infra/spark
-  image: port-eta/spark:3.5.3
+  image: port-eta/spark:3.5.7
   environment: &spark-env
     PYTHONPATH: /opt/app
     SPARK_DRIVER_MEMORY: ${SPARK_DRIVER_MEMORY:-768m}
@@ -163,7 +160,7 @@ services:
     command: [/opt/spark/bin/spark-class, org.apache.spark.deploy.worker.Worker, --webui-port, "8082", spark://spark-master:7077]
     environment: *worker-env
     ports:
-      - "127.0.0.1:8082:8082"
+      - "127.0.0.1:${SPARK_WORKER2_UI_PORT:-8083}:8082"
     depends_on: [spark-master]
     restart: unless-stopped
 
