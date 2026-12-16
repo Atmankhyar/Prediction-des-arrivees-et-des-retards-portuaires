@@ -1,4 +1,3 @@
-"""Écritures dans PostgreSQL : remplacement de tables d'indicateurs et insertions idempotentes."""
 import psycopg2
 
 from common import config
