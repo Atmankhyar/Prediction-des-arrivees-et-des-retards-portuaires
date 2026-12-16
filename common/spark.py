@@ -1,4 +1,3 @@
-"""Création de la session Spark et lecture de l'historique dédoublonné."""
 from pyspark.sql import DataFrame, SparkSession, Window, functions as F
 
 from common import config
