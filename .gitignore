@@ -20,3 +20,4 @@ data/raw/*
 data/prepared/*
 data/reports/*
 !data/raw/.gitkeep
+docs/results/
