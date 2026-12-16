@@ -1,5 +1,3 @@
--- Base de restitution : prédictions temps réel, indicateurs batch et suivi du modèle.
-
 -- Voie chaude : une ligne par observation prédite (event_id unique => reprise sans doublon).
 CREATE TABLE IF NOT EXISTS predictions (
     event_id              TEXT PRIMARY KEY,
