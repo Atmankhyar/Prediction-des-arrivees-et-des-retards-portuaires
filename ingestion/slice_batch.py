@@ -1,11 +1,3 @@
-"""Extraire d'un lot préparé une fenêtre temporelle à rejouer comme flux "temps réel".
-
-Usage typique : après l'entraînement, rejouer lentement les observations de la période de test
-(jamais vues par le modèle) pour la démonstration de la voie chaude.
-
-Le lot produit a la même structure qu'un lot de prepare.py (observations, labels, rejects, manifest)
-et passe donc les mêmes contrôles d'intégrité du producteur et de verify.py.
-"""
 import argparse
 import json
 from pathlib import Path
