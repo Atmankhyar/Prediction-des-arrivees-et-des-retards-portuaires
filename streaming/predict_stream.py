@@ -1,11 +1,3 @@
-"""Voie chaude : prédire en temps réel le temps restant avant l'arrivée de chaque navire.
-
-Au démarrage, le job charge le PipelineModel servi (/models/eta/current), qui contient aussi
-toutes les préparations (distance au port, imputation, encodage). Pour chaque micro-batch Kafka :
-  observations -> modèle -> PostgreSQL (table predictions, clé event_id).
-Reprise : le checkpoint HDFS rejoue le dernier micro-batch non validé ; l'insertion
-ON CONFLICT DO NOTHING garantit qu'aucune prédiction n'est écrite deux fois.
-"""
 import argparse
 
 from pyspark.ml import PipelineModel
