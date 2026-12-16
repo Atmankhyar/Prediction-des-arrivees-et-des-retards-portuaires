@@ -1,11 +1,3 @@
-"""Voie froide : archiver en continu les topics Kafka dans HDFS (Parquet, partitionné par jour).
-
-Deux requêtes Structured Streaming tournent dans la même application :
-  maritime.observations.v1 -> /data/bronze/observations/event_date=AAAA-MM-JJ/
-  maritime.labels.v1       -> /data/bronze/labels/event_date=AAAA-MM-JJ/
-Les checkpoints HDFS mémorisent les offsets traités : après un arrêt, le job reprend où il s'était arrêté.
-Les doublons de rejeu (même event_id) sont conservés ici et retirés dans la couche silver (batch).
-"""
 import argparse
 
 from pyspark.sql import functions as F
