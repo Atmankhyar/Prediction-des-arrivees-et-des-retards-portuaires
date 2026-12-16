@@ -1,4 +1,3 @@
-"""Chemins HDFS, topics Kafka et connexion PostgreSQL, lus depuis l'environnement Docker."""
 import os
 
 HDFS_URL = os.getenv("HDFS_URL", "hdfs://namenode:9000")
