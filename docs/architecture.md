@@ -37,13 +37,13 @@ flowchart LR
 | `kafka-init` | apache/kafka:3.9.1 | Crée les deux topics puis s'arrête | |
 | `namenode` | bde2020/hadoop-namenode (Hadoop 3.2.1) | Métadonnées HDFS | 9870 (interface web) |
 | `datanode1`, `datanode2` | bde2020/hadoop-datanode | Blocs HDFS, un volume persistant chacun | |
-| `spark-master` | port-eta/spark:3.5.3 | Master standalone | 8080 |
-| `spark-worker-1`, `spark-worker-2` | port-eta/spark:3.5.3 | Executors (2 cœurs, 1,4 Go chacun) | 8081, 8082 |
+| `spark-master` | port-eta/spark:3.5.7 | Master standalone | 8080 |
+| `spark-worker-1`, `spark-worker-2` | port-eta/spark:3.5.7 | Executors (2 cœurs, 1,4 Go chacun) | 8081, 8083 |
 | `postgres` | postgres:16.4-alpine | Base de restitution | 55432 |
 | `dashboard` | port-eta/dashboard:1.0 | Streamlit | 8501 |
-| `stream-archive` (profil `streaming`) | port-eta/spark:3.5.3 | Driver de la voie froide | |
-| `stream-predict` (profil `streaming`) | port-eta/spark:3.5.3 | Driver de la voie chaude | |
-| `batch` (profil `batch`) | port-eta/spark:3.5.3 | Driver des jobs batch ponctuels | |
+| `stream-archive` (profil `streaming`) | port-eta/spark:3.5.7 | Driver de la voie froide | |
+| `stream-predict` (profil `streaming`) | port-eta/spark:3.5.7 | Driver de la voie chaude | |
+| `batch` (profil `batch`) | port-eta/spark:3.5.7 | Driver des jobs batch ponctuels | |
 | `ingestion`, `hdfs` (profil `tools`) | python:3.11 / client Hadoop | Outils en ligne de commande | |
 
 Les drivers tournent en mode client dans leur propre conteneur et soumettent le travail au master `spark://spark-master:7077` : tous les calculs s'exécutent sur les deux workers.
