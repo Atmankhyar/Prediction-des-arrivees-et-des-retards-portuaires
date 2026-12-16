@@ -1,4 +1,3 @@
-"""Schémas des messages Kafka (contrat défini dans ingestion/contract.py) et lecture du flux."""
 from pyspark.sql import DataFrame, functions as F
 from pyspark.sql.types import (ArrayType, DoubleType, IntegerType, StringType, StructField,
                                StructType)
