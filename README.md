@@ -30,7 +30,7 @@ Un port planifie ses quais, ses pilotes et ses remorqueurs à partir de l'heure 
 |---|---|
 | Ingestion | `kafka` (KRaft, 3 partitions), `kafka-init`, outil `ingestion` |
 | Stockage | `namenode` + `datanode1` + `datanode2`, **réplication HDFS = 2**, un volume persistant par DataNode |
-| Calcul | `spark-master` + `spark-worker-1` + `spark-worker-2` (Spark 3.5.3, PySpark) |
+| Calcul | `spark-master` + `spark-worker-1` + `spark-worker-2` (Spark 3.5.7, PySpark) |
 | Jobs Spark | `stream-archive` (voie froide), `stream-predict` (voie chaude), `batch` (indicateurs, entraînement) |
 | Restitution | `postgres` (PostgreSQL 16), `dashboard` (Streamlit) |
 
@@ -169,7 +169,6 @@ dashboard/   Application Streamlit
 infra/       Dockerfiles, configuration Spark/Hadoop, schéma PostgreSQL
 docs/        Données, architecture, rôles, résultats ML
 compose.yaml         Cluster complet
-compose.kafka.yaml   Kafka seul (livraison ingestion de l'étape 1)
 ```
 
 ## Choix et limites
