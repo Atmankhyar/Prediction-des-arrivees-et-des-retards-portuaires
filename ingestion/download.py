@@ -1,8 +1,3 @@
-"""Télécharger le dataset AIS2ETA (licence Apache 2.0) dans data/raw/all_data_final.csv.
-
-Source : https://github.com/cut-dicl/ais2eta (fichier zip versionné dans le dépôt des auteurs).
-L'empreinte SHA-256 du CSV est vérifiée pour garantir que tout le groupe travaille sur les mêmes données.
-"""
 import argparse
 import hashlib
 from pathlib import Path
