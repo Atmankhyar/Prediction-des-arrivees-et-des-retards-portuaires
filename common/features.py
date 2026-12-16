@@ -1,9 +1,3 @@
-"""Préparation des variables, intégrée au PipelineModel pour que l'inférence refasse les mêmes calculs.
-
-Règle anti-fuite : seules les informations connues au moment de l'observation sont utilisées
-(position, vitesse, cap, statut, dimensions, catégorie, destination déclarée, heure).
-Les champs liés à l'arrivée (actual_arrival_time, voyage_id historique) ne sont jamais des variables.
-"""
 from pyspark.ml import Pipeline
 from pyspark.ml.feature import (Imputer, OneHotEncoder, SQLTransformer, StandardScaler,
                                 StringIndexer, VectorAssembler)
@@ -78,8 +72,10 @@ def feature_names(model_pipeline):
     for stage in model_pipeline.stages:
         if stage.__class__.__name__ == "StringIndexerModel":
             column = stage.getInputCol()
-            # OneHotEncoder (dropLast=True, handleInvalid=keep) : une colonne par modalité connue.
+            # StringIndexer et OneHotEncoder en handleInvalid=keep : une colonne par modalité connue,
+            # puis une colonne pour les valeurs inconnues.
             names += [f"{column}={label}" for label in stage.labels]
+            names.append(f"{column}=inconnu")
     return names
 
 
