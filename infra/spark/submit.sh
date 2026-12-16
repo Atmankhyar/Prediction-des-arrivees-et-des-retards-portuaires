@@ -1,6 +1,4 @@
 #!/usr/bin/env bash
-# Soumet un script PySpark au cluster en mode client.
-# Le driver tourne dans ce conteneur : les executors doivent pouvoir le joindre par son IP.
 set -euo pipefail
 
 if [ "$#" -lt 1 ]; then
